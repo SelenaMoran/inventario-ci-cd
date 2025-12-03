@@ -12,7 +12,7 @@ jobs:
     
     defaults:
       run:
-        working-directory: backend
+        working-directory: backend   # todos los comandos se ejecutan dentro de /backend
 
     steps:
       - name: Descargar código del repositorio
@@ -26,11 +26,8 @@ jobs:
           cache-dependency-path: backend/package-lock.json
 
       - name: Instalar dependencias del backend
-        run: |
-          cd backend
-          npm ci
+        run: npm ci        # SIN cd backend
 
       - name: Ejecutar pruebas del backend
-        run: |
-          cd backend
-          npm test
+        run: npm test      # SIN cd backend
+

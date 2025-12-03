@@ -1,0 +1,29 @@
+name: Deploy (Simulado)
+
+on:
+  push:
+    branches: [ "main" ]   # tu rama principal
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Simular compilación del frontend
+        run: |
+          mkdir -p dist/frontend
+          echo "Build frontend simulado" > dist/frontend/index.html
+
+      - name: Simular compilación del backend
+        run: |
+          mkdir -p dist/backend
+          echo "Build backend simulado" > dist/backend/readme.txt
+
+      - name: Publicar artefacto de despliegue (simulado)
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-simulado
+          path: dist
